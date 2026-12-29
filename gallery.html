@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерея — Хроники Космоса</title>
+  <link rel="stylesheet" href="css/style.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Хроники Космоса</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Главная</a>
+        <a class="nav__link nav__link--active" href="gallery.html">Галерея</a>
+        <a class="nav__link" href="form.html">Регистрация и анкета</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Галерея снимков</h1>
+      <p>12 оптимизированных изображений с фиксированными пропорциями и адаптивной подачей.</p>
+    </section>
+
+    <section class="gallery-grid" aria-label="Космическая галерея">
+      <figure class="gallery-item">
+        <img
+          src="images/optimized/images.webp"
+          srcset="images/optimized/images.webp 480w, images/optimized/images.webp 800w, images/optimized/images.webp 1200w"
+          sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          alt="Туманность Ориона в инфракрасном диапазоне"
+          width="800" height="533"
+        >
+        <figcaption>01. Туманность Ориона</figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img
+          src="images/optimized/images1.webp"
+          srcset="images/optimized/images1.webp 480w, images/optimized/images1.webp 800w, images/optimized/images1.webp 1200w"
+          sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          alt="Спиральная галактика Андромеды"
+          width="800" height="533"
+        >
+        <figcaption>02. Галактика Андромеды</figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <img src="images/optimized/images2.webp" alt="Кольца Сатурна крупным планом" width="800" height="533" loading="lazy">
+        <figcaption>03. Сатурн</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images3.webp" alt="Столпы Творения в туманности Орла" width="800" height="533" loading="lazy">
+        <figcaption>04. Столпы Творения</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images4.webp" alt="Кратеры лунного терминатора" width="800" height="533" loading="lazy">
+        <figcaption>05. Лунный рельеф</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images5.webp" alt="Поверхность Марса и каньоны" width="800" height="533" loading="lazy">
+        <figcaption>06. Марсианский каньон</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images6.webp" alt="Большое красное пятно Юпитера" width="800" height="533" loading="lazy">
+        <figcaption>07. Юпитер</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images7.webp" alt="Корона Солнца во время затмения" width="800" height="533" loading="lazy">
+        <figcaption>08. Солнечная корона</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images8.jpg" alt="Крабовидная туманность" width="800" height="533" loading="lazy">
+        <figcaption>09. Крабовидная туманность</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images9.jpg" alt="Галактика Сомбреро" width="800" height="533" loading="lazy">
+        <figcaption>10. Галактика Сомбреро</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images10.jpg" alt="Полярное сияние над горизонтом" width="800" height="533" loading="lazy">
+        <figcaption>11. Аврора</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="images/optimized/images11.jpg" alt="Силуэт МКС на фоне Земли" width="800" height="533" loading="lazy">
+        <figcaption>12. Орбитальная станция</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Хроники Космоса.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация и анкета — Хроники Космоса</title>
+  <link rel="stylesheet" href="css/style.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Хроники Космоса</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html">Главная</a>
+        <a class="nav__link" href="gallery.html">Галерея</a>
+        <a class="nav__link nav__link--active" href="form.html">Регистрация и анкета</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container form-stack">
+    <section class="page-head">
+      <h1>Регистрация и тематическая анкета</h1>
+      <p>Демонстрация клиентской обработки данных: без серверной части сведения в базе не сохраняются.</p>
+    </section>
+
+    <form id="registration" class="form-stack" action="#" method="post" novalidate>
+      <fieldset>
+        <legend>1. Личные данные</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="lastName">Фамилия *</label>
+            <input id="lastName" name="lastName" type="text" minlength="2" maxlength="40" required autocomplete="family-name" placeholder="Иванов">
+            <span class="error-msg" data-error-for="lastName" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="firstName">Имя *</label>
+            <input id="firstName" name="firstName" type="text" minlength="2" maxlength="40" required autocomplete="given-name" placeholder="Алексей">
+            <span class="error-msg" data-error-for="firstName" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="birthDate">Дата рождения *</label>
+            <input id="birthDate" name="birthDate" type="date" required autocomplete="bday">
+            <span class="error-msg" data-error-for="birthDate" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="country">Страна проживания *</label>
+            <select id="country" name="country" required autocomplete="country-name">
+              <option value="">Выберите страну</option>
+              <option value="KZ">Казахстан</option>
+              <option value="DE">Германия</option>
+              <option value="JP">Япония</option>
+              <option value="OTHER">Другая</option>
+            </select>
+            <span class="error-msg" data-error-for="country" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="city">Город *</label>
+            <input id="city" name="city" type="text" minlength="2" maxlength="60" required autocomplete="address-level2" placeholder="Павлодар">
+            <span class="error-msg" data-error-for="city" role="alert"></span>
+          </div>
+          <div class="field">
+            <span class="hint">Пол или обращение (по желанию)</span>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="pronouns" value="he"> Он</label>
+              <label class="choice"><input type="radio" name="pronouns" value="she"> Она</label>
+              <label class="choice"><input type="radio" name="pronouns" value="neutral"> Нейтрально</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Контактная информация</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="email">Электронная почта *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+            <span class="error-msg" data-error-for="email" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Номер телефона *</label>
+            <input id="phone" name="phone" type="tel" required pattern="^\+?[0-9\s\-()]{10,18}$" autocomplete="tel" placeholder="+7 701 000 00 00">
+            <span class="hint">Формат: код страны и 10–15 цифр</span>
+            <span class="error-msg" data-error-for="phone" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="website">Личный сайт или профиль</label>
+            <input id="website" name="website" type="url" placeholder="https://example.org">
+            <span class="error-msg" data-error-for="website" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="avatar">Аватар наблюдателя</label>
+            <input id="avatar" name="avatar" type="file" accept="image/*">
+            <span class="hint">PNG, JPEG или WebP</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Данные учётной записи</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="password">Пароль *</label>
+            <input id="password" name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="Минимум 8 символов, цифра и заглавная">
+            <span class="error-msg" data-error-for="password" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="passwordConfirm">Повторный ввод пароля *</label>
+            <input id="passwordConfirm" name="passwordConfirm" type="password" required autocomplete="new-password" placeholder="Повторите пароль">
+            <span class="error-msg" data-error-for="passwordConfirm" role="alert"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Тематическая анкета</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="category">Категория интересов *</label>
+            <select id="category" name="category" required>
+              <option value="">Выберите категорию</option>
+              <option value="deep-space">Глубокий космос</option>
+              <option value="planets">Планеты Солнечной системы</option>
+              <option value="astrophoto">Астрофотография</option>
+            </select>
+            <span class="error-msg" data-error-for="category" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="favoriteObject">Любимый объект или миссия *</label>
+            <select id="favoriteObject" name="favoriteObject" required>
+              <option value="">Выберите вариант</option>
+              <option value="jwst">Телескоп Джеймса Уэбба</option>
+              <option value="voyager">Вояджер-1</option>
+              <option value="cassini">Кассини</option>
+            </select>
+            <span class="error-msg" data-error-for="favoriteObject" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="experienceYears">Опыт наблюдений (лет)</label>
+            <input id="experienceYears" name="experienceYears" type="number" min="0" max="80" value="1">
+          </div>
+          <div class="field">
+            <label for="telescopesCount">Количество телескопов / камер</label>
+            <input id="telescopesCount" name="telescopesCount" type="number" min="0" max="50" value="0">
+          </div>
+          <div class="field">
+            <span class="hint">Уровень подготовки</span>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="level" value="beginner" checked> Новичок</label>
+              <label class="choice"><input type="radio" name="level" value="enthusiast"> Любитель</label>
+              <label class="choice"><input type="radio" name="level" value="pro"> Исследователь</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="hint">Что вам интересно в проекте?</span>
+            <div class="choice-group">
+              <label class="choice"><input type="checkbox" name="topics" value="raw"> Сырые снимки</label>
+              <label class="choice"><input type="checkbox" name="topics" value="codecs"> Сравнение WebP/AVIF</label>
+              <label class="choice"><input type="checkbox" name="topics" value="events"> Затмения и запуски</label>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="comment">Дополнительный комментарий</label>
+            <textarea id="comment" name="comment" placeholder="Расскажите о своих наблюдениях или вопросах..."></textarea>
+          </div>
+          <div class="field field--full">
+            <label class="choice">
+              <input id="agreeRules" name="agreeRules" type="checkbox" required>
+              <span>Согласен с правилами сайта *</span>
+            </label>
+            <span class="error-msg" data-error-for="agreeRules" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit">Зарегистрироваться</button>
+          <button class="btn btn--secondary" type="reset">Очистить</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <section id="successScreen" class="success-box" hidden aria-live="polite">
+      <h2>Регистрация завершена</h2>
+      <p><strong>Имя пользователя:</strong> <span id="outUser"></span></p>
+      <p><strong>Email:</strong> <span id="outEmail"></span></p>
+      <p><strong>Категория:</strong> <span id="outCategory"></span></p>
+      <a class="btn btn--primary" href="index.html">Вернуться на главную</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Хроники Космоса. ЛПР №7.</p>
+      <nav aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="gallery.html">Галерея</a>
+        <a href="form.html">Форма</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#registration");
+    const successScreen = document.querySelector("#successScreen");
+
+    function setError(id, msg) {
+      const el = document.querySelector(`[data-error-for="${id}"]`);
+      const input = document.getElementById(id);
+      if (el) el.textContent = msg;
+      if (input) input.classList.toggle("is-valid", !msg && input.value.trim() !== "");
+    }
+
+    function validateForm() {
+      let valid = true;
+      const firstName = form.firstName.value.trim();
+      const lastName = form.lastName.value.trim();
+      const birthDate = form.birthDate.value;
+      const country = form.country.value;
+      const city = form.city.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const password = form.password.value;
+      const passwordConfirm = form.passwordConfirm.value;
+      const category = form.category.value;
+      const favoriteObject = form.favoriteObject.value;
+      const agree = form.agreeRules.checked;
+
+      setError("lastName", lastName.length < 2 ? "Поле обязательно для заполнения" : "");
+      if (lastName.length < 2) valid = false;
+
+      setError("firstName", firstName.length < 2 ? "Минимальная длина – 2 символа" : "");
+      if (firstName.length < 2) valid = false;
+
+      setError("birthDate", !birthDate ? "Поле обязательно для заполнения" : "");
+      if (!birthDate) valid = false;
+
+      setError("country", !country ? "Поле обязательно для заполнения" : "");
+      if (!country) valid = false;
+
+      setError("city", city.length < 2 ? "Поле обязательно для заполнения" : "");
+      if (city.length < 2) valid = false;
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      setError("email", !email ? "Поле обязательно для заполнения" : (!emailOk ? "Введите корректный email" : ""));
+      if (!emailOk) valid = false;
+
+      const phoneOk = /^\+?[0-9\s\-()]{10,18}$/.test(phone);
+      setError("phone", !phoneOk ? "Введите корректный номер телефона" : "");
+      if (!phoneOk) valid = false;
+
+      let passErr = "";
+      if (password.length < 8) passErr = "Минимальная длина – 8 символов";
+      else if (!/[A-ZА-ЯЁ]/.test(password)) passErr = "Добавьте хотя бы одну заглавную букву";
+      else if (!/[0-9]/.test(password)) passErr = "Добавьте хотя бы одну цифру";
+      setError("password", passErr);
+      if (passErr) valid = false;
+
+      const confirmErr = password !== passwordConfirm || !passwordConfirm ? "Пароли не совпадают" : "";
+      setError("passwordConfirm", confirmErr);
+      if (confirmErr) valid = false;
+
+      setError("category", !category ? "Поле обязательно для заполнения" : "");
+      if (!category) valid = false;
+
+      setError("favoriteObject", !favoriteObject ? "Поле обязательно для заполнения" : "");
+      if (!favoriteObject) valid = false;
+
+      setError("agreeRules", !agree ? "Необходимо согласие с правилами сайта" : "");
+      if (!agree) valid = false;
+
+      return valid;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      form.classList.add("form-touched");
+      if (!validateForm()) return;
+
+      const categoryText = form.category.options[form.category.selectedIndex].text;
+      document.querySelector("#outUser").textContent = `${form.firstName.value.trim()} ${form.lastName.value.trim()}`;
+      document.querySelector("#outEmail").textContent = form.email.value.trim();
+      document.querySelector("#outCategory").textContent = categoryText;
+
+      form.hidden = true;
+      successScreen.hidden = false;
+      successScreen.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
